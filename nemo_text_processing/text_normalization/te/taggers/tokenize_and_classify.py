@@ -34,6 +34,7 @@ from nemo_text_processing.text_normalization.te.taggers.money import MoneyFst
 from nemo_text_processing.text_normalization.te.taggers.punctuation import PunctuationFst
 from nemo_text_processing.text_normalization.te.taggers.word import WordFst
 from nemo_text_processing.text_normalization.te.taggers.measure import MeasureFst
+from nemo_text_processing.text_normalization.te.taggers.date import DateFst
 
 class ClassifyFst(GraphFst):
     """
@@ -95,6 +96,9 @@ class ClassifyFst(GraphFst):
             measure = MeasureFst(cardinal=cardinal, deterministic=deterministic)
             measure_graph = measure.fst
 
+            date = DateFst(cardinal=cardinal, deterministic=deterministic)
+            date_graph = date.fst
+
             classify = (
                 pynutil.add_weight(cardinal_graph, 1.1)
                 | pynutil.add_weight(decimal_graph, 1.1)
@@ -102,6 +106,7 @@ class ClassifyFst(GraphFst):
                 | pynutil.add_weight(fraction_graph, 1.1)
                 | pynutil.add_weight(money_graph, 1.1)
                 | pynutil.add_weight(measure_graph, 1.1)
+                | pynutil.add_weight(date_graph, 1.1)
             )
 
             word_graph = WordFst(deterministic=deterministic).fst
